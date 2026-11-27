@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Veritas Law Firm | Pendampingan Hukum Profesional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #C6A15B;
+      --gold-dark: #A98342;
+      --gold-deep: #8C6B32;
+      --cream: #F7F1E6;
+      --cream-2: #FBF7F0;
+      --white: #FFFFFF;
+      --ink: #2E2620;
+      --muted: #6B6259;
+      --line: #E6DBC8;
+      --max-width: 1300px;
+      --radius: 16px;
+      --transition: all .5s cubic-bezier(.16,1,.3,1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 700; line-height: 1.2; }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .container { max-width: var(--max-width); margin: 0 auto; padding: 0 28px; width: 100%; }
+
+    /* ===================== SCROLL REVEAL ===================== */
+    .reveal { opacity: 0; transform: translateY(42px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    .reveal-stagger > * { opacity: 0; transform: translateY(32px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal-stagger.active > * { opacity: 1; transform: translateY(0); }
+    .reveal-stagger.active > *:nth-child(1) { transition-delay: .08s; }
+    .reveal-stagger.active > *:nth-child(2) { transition-delay: .2s; }
+    .reveal-stagger.active > *:nth-child(3) { transition-delay: .32s; }
+    .reveal-stagger.active > *:nth-child(4) { transition-delay: .44s; }
+    .reveal-stagger.active > *:nth-child(5) { transition-delay: .56s; }
+    .reveal-stagger.active > *:nth-child(6) { transition-delay: .68s; }
+
+    /* ===================== BUTTONS ===================== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 26px; border-radius: 6px;
+      font-weight: 600; font-size: .92rem; letter-spacing: .2px;
+      cursor: pointer; transition: var(--transition); border: none;
+    }
+    .btn-gold { background: var(--gold); color: #fff; box-shadow: 0 8px 22px rgba(198,161,91,.35); }
+    .btn-gold:hover { background: var(--gold-dark); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(198,161,91,.45); }
+    .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--gold); }
+    .btn-outline:hover { background: var(--gold); color: #fff; transform: translateY(-2px); }
+    .btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+    /* ===================== HERO ===================== */
+    .hero {
+      position: relative; min-height: 92vh; display: flex; align-items: center;
+      background: var(--cream-2); overflow: hidden; padding: 90px 0 120px;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('hero-statue.jpg');
+      background-size: cover; background-position: center right; background-repeat: no-repeat;
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(90deg,
+        rgba(251,247,240,1) 0%,
+        rgba(251,247,240,0.98) 30%,
+        rgba(251,247,240,0.9) 44%,
+        rgba(251,247,240,0.55) 60%,
+        rgba(251,247,240,0.12) 80%,
+        rgba(251,247,240,0) 100%);
+    }
+
+    .hero-accent { position: absolute; z-index: 1; pointer-events: none; }
+    .hero-accent-1 {
+      width: 46%; height: 260%; top: -80%; left: -22%;
+      background: linear-gradient(135deg, rgba(198,161,91,.20), rgba(198,161,91,0));
+      transform: skewX(-24deg);
+    }
+    .hero-accent-2 {
+      width: 26%; height: 70%; bottom: -30%; left: 24%;
+      background: linear-gradient(135deg, rgba(198,161,91,.16), rgba(198,161,91,0));
+      transform: skewX(-24deg);
+    }
+
+    .hero-inner { position: relative; z-index: 3; }
+    .hero-content { max-width: 640px; }
+
+    .hero-tagline {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      color: var(--gold-dark); font-size: 1.05rem; letter-spacing: 1px;
+      display: flex; align-items: center; gap: 14px; margin-bottom: 8px;
+    }
+    .hero-tagline::after { content: ''; height: 1px; width: 90px; background: var(--gold); display: block; }
+
+    .hero-sub { color: var(--gold-dark); font-size: .82rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 22px; }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+      color: var(--ink); margin-bottom: 20px; line-height: 1.14;
+    }
+    .hero h1 span { color: var(--gold-dark); }
+
+    .hero p {
+      color: var(--muted); font-size: clamp(.92rem, 1.1vw, 1rem);
+      margin-bottom: 30px; line-height: 1.85; max-width: 560px;
+    }
+
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
+
+    .hero-badges { display: flex; gap: 10px; flex-wrap: wrap; }
+    .hero-badges span {
+      font-size: .78rem; font-weight: 600; letter-spacing: .5px;
+      color: var(--gold-dark); background: rgba(198,161,91,.12);
+      border: 1px solid rgba(198,161,91,.35);
+      padding: 6px 14px; border-radius: 40px;
+    }
+
+    .hero-wave { position: absolute; left: 0; right: 0; bottom: -1px; z-index: 2; line-height: 0; color: var(--cream-2); }
+    .hero-wave svg { width: 100%; height: 70px; display: block; }
+
+    /* ===================== SECTION TITLE ===================== */
+    section { padding: 96px 0; position: relative; }
+
+    .section-title { text-align: center; margin-bottom: 54px; }
+    .section-title .rule { display: flex; align-items: center; justify-content: center; gap: 18px; }
+    .section-title .rule span { height: 1.5px; width: 64px; background: var(--gold); }
+    .section-title h2 { font-size: clamp(1.8rem, 2.6vw, 2.3rem); color: var(--ink); }
+
+    .kicker {
+      color: var(--gold-dark); font-size: .8rem; letter-spacing: 3px;
+      text-transform: uppercase; font-weight: 600; display: inline-block; margin-bottom: 14px;
+    }
+
+    /* ===================== LAYANAN ===================== */
+    .section-layanan { background: var(--cream-2); }
+
+    .layanan-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start;
+    }
+
+    .service-card {
+      display: flex; flex-direction: column;
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+      overflow: hidden; transition: var(--transition);
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 44px rgba(46,38,32,.12); border-color: var(--gold); }
+
+    .service-row { display: flex; flex-direction: row; }
+
+    /* foto tidak ikut memanjang / zoom saat detail dibuka */
+    .service-media { flex: 0 0 38%; position: relative; overflow: hidden; }
+    .service-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .service-body { flex: 1; padding: 24px 22px 22px; display: flex; flex-direction: column; }
+    .service-head { display: flex; align-items: center; gap: 11px; margin-bottom: 12px; }
+
+    .service-icon {
+      flex: 0 0 46px; width: 46px; height: 46px; border-radius: 50%;
+      background: var(--cream); color: var(--gold-dark);
+      display: flex; align-items: center; justify-content: center;
+      border: 1.5px solid rgba(198,161,91,.5);
+    }
+    .service-icon svg { width: 22px; height: 22px; }
+
+    .service-head h3 { font-size: 1.1rem; color: var(--ink); margin: 0; line-height: 1.25; }
+    .service-body .service-intro { color: var(--muted); font-size: .82rem; line-height: 1.6; margin-bottom: 14px; }
+
+    .service-list { list-style: none; padding: 0; margin: 0 0 16px; }
+    .service-list li { position: relative; padding-left: 24px; font-size: .86rem; color: var(--ink); margin-bottom: 8px; }
+    .service-list li::before {
+      content: '✔'; position: absolute; left: 0; top: 0; color: var(--gold);
+      font-size: .8rem; font-weight: 700;
+    }
+
+    /* tombol Selengkapnya */
+    .more-toggle {
+      margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px;
+      background: none; border: none; padding: 0; cursor: pointer;
+      color: var(--gold-dark); font-family: inherit; font-weight: 600; font-size: .86rem;
+    }
+    .more-toggle:hover { color: var(--gold-deep); }
+    .more-toggle .chev { font-size: 1.15rem; line-height: 1; transition: transform .3s ease; }
+    .service-card.open .more-toggle .chev { transform: rotate(90deg); }
+
+    /* detail dipindah ke bawah kartu agar foto tidak berubah */
+    .service-details { display: none; padding: 0 22px 22px; }
+    .service-card.open .service-details { display: block; animation: detailIn .35s ease; }
+    @keyframes detailIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+    .more-content { border-top: 1px dashed var(--line); padding-top: 16px; }
+    .more-content .detail { margin-bottom: 14px; }
+    .more-content .detail:last-child { margin-bottom: 0; }
+    .more-content .detail strong { color: var(--ink); font-size: .84rem; display: block; margin-bottom: 3px; }
+    .more-content .detail p { color: var(--muted); font-size: .8rem; line-height: 1.6; }
+    .more-content ul.sub { list-style: none; padding: 0; margin: 6px 0 0; }
+    .more-content ul.sub li { position: relative; padding-left: 18px; font-size: .79rem; color: var(--muted); margin-bottom: 5px; line-height: 1.5; }
+    .more-content ul.sub li::before { content: '–'; position: absolute; left: 0; color: var(--gold); }
+
+    /* ===================== MENGAPA ===================== */
+    .section-why { background: var(--cream); overflow: hidden; }
+
+    .why-inner { display: grid; grid-template-columns: .95fr 1.9fr; gap: 48px; align-items: center; }
+
+    .why-left h2 { font-size: clamp(1.9rem, 3vw, 2.7rem); color: var(--ink); margin-bottom: 22px; }
+    .why-left .btn { margin-top: 6px; }
+
+    .why-items { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .why-item { text-align: center; padding: 10px 18px; border-left: 1px solid var(--line); }
+    .why-item:first-child { border-left: none; }
+
+    .why-icon { color: var(--gold-dark); display: flex; justify-content: center; margin-bottom: 16px; }
+    .why-icon svg { width: 46px; height: 46px; }
+    .why-item h4 { font-size: 1.08rem; color: var(--ink); margin-bottom: 8px; }
+    .why-item p { font-size: .8rem; color: var(--muted); line-height: 1.6; }
+
+    .why-wave { position: absolute; left: 0; right: 0; bottom: -1px; line-height: 0; z-index: 1; }
+    .why-wave svg { width: 100%; height: 70px; display: block; }
+
+    /* ===================== TENTANG ===================== */
+    .section-about { background: #fff; }
+
+    .about-text { max-width: 860px; margin: 0 auto 50px; text-align: center; }
+    .about-text p { color: var(--muted); font-size: .97rem; line-height: 1.9; margin-bottom: 16px; }
+
+    .vision-misi { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 1040px; margin: 0 auto; }
+    .vm-box {
+      background: var(--cream-2); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 32px 30px; transition: var(--transition);
+    }
+    .vm-box:hover { border-color: var(--gold); box-shadow: 0 14px 34px rgba(46,38,32,.07); }
+    .vm-box h3 { font-size: 1.2rem; color: var(--ink); margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+    .vm-box h3::before { content: ''; width: 30px; height: 2px; background: var(--gold); display: block; }
+    .vm-box p { color: var(--muted); font-size: .92rem; line-height: 1.8; }
+    .vm-box ul { list-style: none; padding: 0; }
+    .vm-box ul li { position: relative; padding-left: 22px; color: var(--muted); font-size: .9rem; margin-bottom: 10px; line-height: 1.65; }
+    .vm-box ul li::before { content: '✔'; position: absolute; left: 0; top: 0; color: var(--gold); font-size: .78rem; font-weight: 700; }
+
+    /* ===================== ALUR ===================== */
+    .section-process { background: var(--cream-2); }
+
+    .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; max-width: 1080px; margin: 0 auto; }
+    .process-step {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 30px 26px; transition: var(--transition); position: relative;
+    }
+    .process-step:hover { transform: translateY(-6px); border-color: var(--gold); box-shadow: 0 14px 34px rgba(46,38,32,.08); }
+    .process-num {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: var(--cream); color: var(--gold-dark);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1.1rem; margin-bottom: 16px; transition: var(--transition);
+    }
+    .process-step:hover .process-num { background: var(--gold); color: #fff; }
+    .process-step h4 { font-size: 1.08rem; color: var(--ink); margin-bottom: 8px; }
+    .process-step p { color: var(--muted); font-size: .85rem; line-height: 1.65; }
+
+    /* ===================== KONSULTASI ===================== */
+    .section-contact {
+      background: var(--ink); color: #fff; text-align: center; padding: 120px 0; overflow: hidden; position: relative;
+    }
+    .section-contact::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(198,161,91,.16) 0%, transparent 60%);
+    }
+    .section-contact .container { position: relative; z-index: 1; }
+    .section-contact h2 { font-size: clamp(1.9rem, 3.2vw, 2.8rem); color: #fff; margin-bottom: 18px; }
+    .section-contact p { color: #D8CDB8; font-size: .98rem; line-height: 1.85; max-width: 640px; margin: 0 auto 34px; }
+
+    /* ===================== FOOTER ===================== */
+    footer { background: #191510; color: #C9BDA8; text-align: center; padding: 56px 0 40px; }
+    .footer-logo { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 1.7rem; color: #fff; letter-spacing: 1px; }
+    .footer-logo span { color: var(--gold); }
+    .footer-tag { color: var(--gold); font-size: .74rem; letter-spacing: 3px; text-transform: uppercase; display: block; margin: 6px 0 22px; }
+    .copyright { color: #8E8374; font-size: .82rem; }
+
+    /* ===================== FLOATING WHATSAPP ===================== */
+    .wa-float {
+      position: fixed; right: 22px; bottom: 22px; z-index: 1200;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: #25D366; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 24px rgba(37,211,102,.45);
+      transition: transform .3s ease;
+      animation: waPulse 2.4s infinite;
+    }
+    .wa-float:hover { transform: scale(1.08); }
+    .wa-float svg { width: 30px; height: 30px; fill: #fff; }
+    @keyframes waPulse {
+      0% { box-shadow: 0 0 0 0 rgba(37,211,102,.5), 0 10px 24px rgba(37,211,102,.45); }
+      70% { box-shadow: 0 0 0 16px rgba(37,211,102,0), 0 10px 24px rgba(37,211,102,.45); }
+      100% { box-shadow: 0 0 0 0 rgba(37,211,102,0), 0 10px 24px rgba(37,211,102,.45); }
+    }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 992px) {
+      .hero { min-height: 82vh; padding: 80px 0 110px; }
+      .hero-overlay { background: linear-gradient(180deg, rgba(251,247,240,.96) 0%, rgba(251,247,240,.9) 55%, rgba(251,247,240,.55) 100%); }
+      .hero-bg { background-position: center bottom; }
+      .layanan-grid { grid-template-columns: 1fr 1fr; }
+      .why-inner { grid-template-columns: 1fr; gap: 36px; text-align: center; }
+      .why-items { grid-template-columns: repeat(2, 1fr); gap: 10px 0; }
+      .why-item:nth-child(3) { border-left: none; }
+      .vision-misi { grid-template-columns: 1fr; }
+      .process-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      section { padding: 68px 0; }
+      .container { padding: 0 20px; }
+      .layanan-grid { grid-template-columns: 1fr; }
+      .service-row { flex-direction: column; }
+      .service-media { flex: none; height: 175px; }
+      .process-grid { grid-template-columns: 1fr; }
+      .why-items { grid-template-columns: 1fr; gap: 22px; }
+      .why-item { border-left: none; border-top: 1px solid var(--line); padding-top: 22px; }
+      .why-item:first-child { border-top: none; padding-top: 10px; }
+      .hero-actions .btn { width: 100%; }
+      .wa-float { width: 52px; height: 52px; right: 16px; bottom: 16px; }
+      .wa-float svg { width: 26px; height: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== HERO (tanpa navbar) ===================== -->
+  <header class="hero" id="beranda">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-accent hero-accent-1"></div>
+    <div class="hero-accent hero-accent-2"></div>
+
+    <div class="container hero-inner">
+      <div class="hero-content reveal">
+        <span class="hero-tagline">Your Justice, Our Commitment.</span>
+        <span class="hero-sub">Keadilan Adalah Komitmen Kami</span>
+
+        <h1>Pendampingan Hukum Profesional <span>untuk Setiap Permasalahan Anda.</span></h1>
+
+        <p>Veritas Law Firm merupakan kantor hukum yang menyediakan layanan konsultasi, pendampingan, dan penanganan permasalahan hukum di bidang pidana, perdata, serta legalitas dan perizinan perusahaan. Kami berkomitmen memberikan pelayanan hukum secara profesional, objektif, transparan, dan berintegritas dengan mengutamakan kepentingan serta perlindungan hak-hak klien.</p>
+
+        <div class="hero-actions">
+          <a href="#konsultasi" class="btn btn-gold">Konsultasi Sekarang</a>
+          <a href="#layanan" class="btn btn-outline">Lihat Layanan Kami</a>
+        </div>
+
+        <div class="hero-badges">
+          <span>Profesional</span>
+          <span>Terpercaya</span>
+          <span>Berintegritas</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-wave">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path d="M0,45 C240,95 480,5 720,42 C960,79 1200,12 1440,50 L1440,100 L0,100 Z" fill="currentColor"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- ===================== LAYANAN KAMI ===================== -->
+  <section id="layanan" class="section-layanan">
+    <div class="container">
+      <div class="section-title reveal">
+        <div class="rule"><span></span><h2>Layanan Kami</h2><span></span></div>
+      </div>
+
+      <div class="layanan-grid reveal-stagger">
+
+        <!-- A. Hukum Pidana -->
+        <article class="service-card reveal">
+          <div class="service-row">
+            <div class="service-media">
+              <img src="card-pidana.jpg" alt="Hukum Pidana">
+            </div>
+            <div class="service-body">
+              <div class="service-head">
+                <div class="service-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M7 21h10"/><path d="M4 7h16"/><path d="M4 7l-2.6 6.2a3.2 3.2 0 0 0 5.2 0L4 7z"/><path d="M20 7l-2.6 6.2a3.2 3.2 0 0 0 5.2 0L20 7z"/></svg>
+                </div>
+                <h3>Hukum Pidana</h3>
+              </div>
+              <p class="service-intro">Konsultasi, pendampingan, dan bantuan hukum dalam menghadapi perkara pidana, baik pada tahap penyelidikan, penyidikan, penuntutan, hingga proses persidangan.</p>
+              <ul class="service-list">
+                <li>Tindak Pidana Narkotika</li>
+                <li>Penipuan dan Penggelapan</li>
+                <li>Penganiayaan</li>
+                <li>Perkara Anak</li>
+              </ul>
+              <button type="button" class="more-toggle" aria-expanded="false">Selengkapnya <span class="chev">›</span></button>
+            </div>
+          </div>
+          <div class="service-details">
+            <div class="more-content">
+              <div class="detail"><strong>Tindak Pidana Narkotika</strong><p>Pendampingan dan bantuan hukum terhadap perkara penyalahgunaan, kepemilikan, peredaran, maupun tindak pidana narkotika lainnya.</p></div>
+              <div class="detail"><strong>Penipuan dan Penggelapan</strong><p>Penanganan perkara hukum terkait dugaan penipuan, penggelapan uang, aset, barang, maupun permasalahan transaksi yang menimbulkan kerugian.</p></div>
+              <div class="detail"><strong>Penganiayaan</strong><p>Pendampingan hukum terhadap perkara penganiayaan, kekerasan fisik, serta tindak pidana yang berkaitan dengan keselamatan dan perlindungan tubuh seseorang.</p></div>
+              <div class="detail"><strong>Perkara Anak</strong><p>Pendampingan hukum dalam perkara yang melibatkan anak, baik anak yang berhadapan dengan hukum sebagai pelaku, korban, maupun saksi dengan memperhatikan prinsip perlindungan anak dan sistem peradilan pidana anak.</p></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- B. Hukum Perdata -->
+        <article class="service-card reveal">
+          <div class="service-row">
+            <div class="service-media">
+              <img src="card-perdata.jpg" alt="Hukum Perdata">
+            </div>
+            <div class="service-body">
+              <div class="service-head">
+                <div class="service-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <h3>Hukum Perdata</h3>
+              </div>
+              <p class="service-intro">Konsultasi, pendampingan, dan penyelesaian sengketa perdata untuk membantu klien memperoleh perlindungan hak serta kepastian hukum dalam hubungan keperdataan.</p>
+              <ul class="service-list">
+                <li>Perceraian</li>
+                <li>Adopsi Anak</li>
+                <li>Penetapan Asal Usul Anak</li>
+                <li>Wanprestasi Perjanjian</li>
+                <li>Hutang Piutang</li>
+              </ul>
+              <button type="button" class="more-toggle" aria-expanded="false">Selengkapnya <span class="chev">›</span></button>
+            </div>
+          </div>
+          <div class="service-details">
+            <div class="more-content">
+              <div class="detail"><strong>Perceraian</strong><p>Pendampingan proses perceraian, baik cerai talak maupun cerai gugat, termasuk konsultasi mengenai hak asuh anak, nafkah, dan pembagian harta bersama.</p></div>
+              <div class="detail"><strong>Adopsi Anak</strong><p>Pendampingan dan konsultasi proses pengangkatan anak sesuai ketentuan hukum yang berlaku untuk memastikan terpenuhinya persyaratan serta prosedur hukum.</p></div>
+              <div class="detail"><strong>Penetapan Asal Usul Anak</strong><p>Pendampingan permohonan penetapan asal usul anak melalui pengadilan guna memperoleh kepastian hukum terkait status dan hubungan keperdataan anak.</p></div>
+              <div class="detail"><strong>Wanprestasi Perjanjian</strong><p>Penanganan sengketa akibat tidak dipenuhinya kewajiban dalam suatu perjanjian, termasuk somasi, negosiasi, mediasi, dan gugatan perdata.</p></div>
+              <div class="detail"><strong>Hutang Piutang</strong><p>Pendampingan permasalahan hukum terkait pinjam-meminjam, penagihan utang, tunggakan pembayaran, serta penyelesaian sengketa kewajiban pembayaran.</p></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- C. Legalitas dan Perizinan Perusahaan -->
+        <article class="service-card reveal">
+          <div class="service-row">
+            <div class="service-media">
+              <img src="card-perusahaan.jpg" alt="Legalitas dan Perizinan Perusahaan">
+            </div>
+            <div class="service-body">
+              <div class="service-head">
+                <div class="service-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="1.5"/><path d="M9 6h1M14 6h1M9 10h1M14 10h1M9 14h1M14 14h1M10 22v-4h4v4"/></svg>
+                </div>
+                <h3>Legalitas dan Perizinan Perusahaan</h3>
+              </div>
+              <p class="service-intro">Pengurusan legalitas dan perizinan perusahaan untuk mendukung pendirian, operasional, serta kepatuhan badan usaha terhadap ketentuan hukum dan regulasi di Indonesia.</p>
+              <ul class="service-list">
+                <li>Pengurusan OSS RBA</li>
+                <li>Pengurusan Badan Hukum</li>
+              </ul>
+              <button type="button" class="more-toggle" aria-expanded="false">Selengkapnya <span class="chev">›</span></button>
+            </div>
+          </div>
+          <div class="service-details">
+            <div class="more-content">
+              <div class="detail">
+                <strong>Pengurusan OSS RBA</strong>
+                <p>Pendampingan pengurusan perizinan berusaha melalui sistem Online Single Submission Risk Based Approach (OSS RBA), meliputi:</p>
+                <ul class="sub">
+                  <li>Pembuatan dan pengurusan Nomor Induk Berusaha (NIB).</li>
+                  <li>Penambahan, perubahan, dan penyesuaian Klasifikasi Baku Lapangan Usaha Indonesia (KBLI).</li>
+                  <li>Pengurusan perizinan berusaha berbasis risiko.</li>
+                  <li>Pengurusan sertifikat standar sesuai tingkat risiko usaha.</li>
+                  <li>Pelaporan Laporan Kegiatan Penanaman Modal (LKPM).</li>
+                  <li>Perubahan dan pembaruan data perizinan perusahaan.</li>
+                </ul>
+              </div>
+              <div class="detail">
+                <strong>Pengurusan Badan Hukum</strong>
+                <p>Layanan pendirian dan pengurusan administrasi badan hukum maupun badan usaha, meliputi:</p>
+                <ul class="sub">
+                  <li>Pendirian Perseroan Terbatas (PT).</li>
+                  <li>Pendirian Commanditaire Vennootschap (CV).</li>
+                  <li>Pembuatan akta pendirian melalui notaris.</li>
+                  <li>Pengurusan pengesahan badan hukum melalui AHU.</li>
+                  <li>Perubahan anggaran dasar dan data perseroan.</li>
+                  <li>Perubahan susunan direksi dan komisaris.</li>
+                  <li>Perubahan pemegang saham dan modal perusahaan.</li>
+                  <li>Pembubaran dan likuidasi badan usaha sesuai ketentuan.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MENGAPA MEMILIH ===================== -->
+  <section id="mengapa" class="section-why">
+    <div class="container">
+      <div class="why-inner">
+        <div class="why-left reveal">
+          <span class="kicker">Mengapa Memilih</span>
+          <h2>Veritas Law Firm?</h2>
+          <a href="#tentang" class="btn btn-gold">Tentang Kami</a>
+        </div>
+
+        <div class="why-items reveal-stagger">
+          <div class="why-item reveal">
+            <div class="why-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h4>Profesional</h4>
+            <p>Penanganan perkara dengan pendekatan hukum yang profesional dan bertanggung jawab.</p>
+          </div>
+          <div class="why-item reveal">
+            <div class="why-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>
+            </div>
+            <h4>Terpercaya</h4>
+            <p>Mengutamakan kepercayaan dan kepentingan hukum klien.</p>
+          </div>
+          <div class="why-item reveal">
+            <div class="why-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M7 21h10"/><path d="M4 7h16"/><path d="M4 7l-2.6 6.2a3.2 3.2 0 0 0 5.2 0L4 7z"/><path d="M20 7l-2.6 6.2a3.2 3.2 0 0 0 5.2 0L20 7z"/></svg>
+            </div>
+            <h4>Berintegritas</h4>
+            <p>Menjunjung tinggi etika profesi dan prinsip keadilan.</p>
+          </div>
+          <div class="why-item reveal">
+            <div class="why-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg>
+            </div>
+            <h4>Komunikatif</h4>
+            <p>Memberikan informasi dan perkembangan penanganan perkara secara jelas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-wave">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="goldWave" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#C6A15B" stop-opacity="0"/>
+            <stop offset="30%" stop-color="#C6A15B" stop-opacity=".55"/>
+            <stop offset="70%" stop-color="#A98342" stop-opacity=".55"/>
+            <stop offset="100%" stop-color="#A98342" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,50 C240,15 480,80 720,45 C960,10 1200,70 1440,40 L1440,90 L0,90 Z" fill="url(#goldWave)"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ===================== TENTANG KAMI ===================== -->
+  <section id="tentang" class="section-about">
+    <div class="container">
+      <div class="section-title reveal">
+        <div class="rule"><span></span><h2>Mengenal Veritas Law Firm</h2><span></span></div>
+      </div>
+
+      <div class="about-text reveal">
+        <p>Veritas Law Firm hadir sebagai mitra hukum yang memberikan solusi dan pendampingan hukum bagi masyarakat, individu, maupun badan usaha dalam menghadapi berbagai persoalan hukum. Dengan mengedepankan profesionalisme, integritas, dan tanggung jawab, kami berupaya memberikan pelayanan hukum yang tepat berdasarkan ketentuan peraturan perundang-undangan yang berlaku di Indonesia.</p>
+        <p>Kami memahami bahwa setiap permasalahan hukum memiliki karakteristik dan kebutuhan penyelesaian yang berbeda. Oleh karena itu, setiap klien mendapatkan perhatian dan penanganan berdasarkan kondisi serta kebutuhan hukum masing-masing.</p>
+      </div>
+
+      <div class="vision-misi reveal-stagger">
+        <div class="vm-box reveal">
+          <h3>Visi</h3>
+          <p>Menjadi kantor hukum yang profesional, terpercaya, dan berintegritas dalam memberikan pelayanan serta perlindungan hukum kepada masyarakat dan dunia usaha.</p>
+        </div>
+        <div class="vm-box reveal">
+          <h3>Misi</h3>
+          <ul>
+            <li>Memberikan pelayanan dan konsultasi hukum secara profesional dan bertanggung jawab.</li>
+            <li>Melindungi hak serta kepentingan hukum klien sesuai ketentuan perundang-undangan.</li>
+            <li>Memberikan solusi hukum yang efektif, tepat, dan berorientasi pada kepastian hukum.</li>
+            <li>Membangun hubungan profesional berdasarkan kepercayaan, transparansi, dan integritas.</li>
+            <li>Mendukung kepatuhan hukum dan tata kelola perusahaan melalui layanan legalitas dan perizinan usaha.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ALUR PELAYANAN ===================== -->
+  <section id="alur" class="section-process">
+    <div class="container">
+      <div class="section-title reveal">
+        <div class="rule"><span></span><h2>Alur Pelayanan</h2><span></span></div>
+      </div>
+
+      <div class="process-grid reveal-stagger">
+        <div class="process-step reveal">
+          <div class="process-num">1</div>
+          <h4>Konsultasi Awal</h4>
+          <p>Klien menyampaikan permasalahan hukum dan kebutuhan pendampingan.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="process-num">2</div>
+          <h4>Analisis Permasalahan</h4>
+          <p>Tim hukum melakukan penelaahan awal terhadap kronologi, dokumen, dan aspek hukum.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="process-num">3</div>
+          <h4>Penawaran Layanan</h4>
+          <p>Penyampaian ruang lingkup pekerjaan, strategi penanganan, estimasi biaya, serta ketentuan kerja sama.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="process-num">4</div>
+          <h4>Kesepakatan dan Kuasa Hukum</h4>
+          <p>Penandatanganan perjanjian jasa hukum dan surat kuasa apabila diperlukan.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="process-num">5</div>
+          <h4>Pelaksanaan Penanganan</h4>
+          <p>Pelaksanaan pendampingan, pengurusan administrasi, atau proses hukum sesuai kesepakatan.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="process-num">6</div>
+          <h4>Laporan Perkembangan</h4>
+          <p>Penyampaian informasi perkembangan pekerjaan dan hasil penanganan kepada klien.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== KONSULTASI HUKUM ===================== -->
+  <section id="konsultasi" class="section-contact reveal">
+    <div class="container">
+      <h2>Jangan Hadapi Permasalahan Hukum Sendirian.</h2>
+      <p>Setiap permasalahan hukum membutuhkan penanganan yang tepat. Hubungi Veritas Law Firm untuk mendapatkan informasi, konsultasi, serta pendampingan hukum sesuai kebutuhan Anda. Informasi yang disampaikan dalam konsultasi akan ditangani dengan memperhatikan kerahasiaan dan etika profesi.</p>
+      <a href="https://wa.me/6281234567890" class="btn btn-gold" target="_blank" rel="noopener">Konsultasi Sekarang</a>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER (tanpa sosial media) ===================== -->
+  <footer class="reveal">
+    <div class="container">
+      <div class="footer-logo">VERITAS <span>LAW FIRM</span></div>
+      <span class="footer-tag">Your Justice, Our Commitment</span>
+      <div class="copyright">&copy; 2026 Veritas Law Firm. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- ===================== TOMBOL FLOAT WHATSAPP ===================== -->
+  <a href="https://wa.me/6281234567890" class="wa-float" target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C9.4 3 4 8.4 4 15.04c0 2.12.56 4.1 1.54 5.82L4 29l8.32-1.5a12 12 0 0 0 5.72 1.46h.01C24.68 28.96 30 23.6 30 16.96 30 10.4 24.68 3 16.04 3zm0 23.7h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-4.94.89.9-4.82-.24-.5a9.86 9.86 0 0 1-1.51-5.24c0-5.46 4.45-9.9 9.92-9.9 2.65 0 5.14 1.03 7.01 2.9a9.86 9.86 0 0 1 2.9 7.01c0 5.47-4.45 9.92-9.9 9.92zm5.44-7.43c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.65-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.09 3.2 5.07 4.48.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.28.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+  </a>
+
+  <!-- ===================== SCROLL ANIMATION + TOGGLE ===================== -->
+  <script>
+    // Animasi muncul saat scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+    document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => observer.observe(el));
+
+    // Tombol "Selengkapnya" (detail tampil di bawah kartu, foto tidak ikut zoom)
+    document.querySelectorAll('.more-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.service-card');
+        const isOpen = card.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+      });
+    });
+  </script>
+</body>
+</html>
